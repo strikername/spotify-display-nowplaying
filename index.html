@@ -42,7 +42,7 @@
       color: #fff;
       font-size: 1rem;
     }
-    #setup button {
+    #setup button, .cta-btn {
       padding: 14px 28px;
       border-radius: 999px;
       border: none;
@@ -51,6 +51,38 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
+    }
+    .cta-btn:active { background: #169c46; transform: scale(0.97); }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 60;
+      max-width: 86vw;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(20, 20, 20, 0.95);
+      border: 1px solid rgba(29, 185, 84, 0.55);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #toast.error {
+      border-color: rgba(235, 87, 87, 0.8);
+      color: #ffb3b3;
     }
 
     /* Always-On-Display Clock (Idle) */
@@ -93,8 +125,8 @@
       inset: 0;
       display: none;
       align-items: center;
-      gap: 32px;
-      padding: 28px 36px;
+      gap: 28px;
+      padding: 24px 32px;
       background: #000;
       overflow: hidden;
     }
@@ -119,6 +151,7 @@
       aspect-ratio: 1 / 1;
       border-radius: 20px;
       overflow: hidden;
+      background: #141414;
       box-shadow: 0 24px 60px rgba(0,0,0,0.65);
     }
     #art {
@@ -141,18 +174,19 @@
 
     #meta { min-width: 0; }
 
-    /* Clean Device Button without hostname */
+    /* Live Device / Group Button */
     #btn-device {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      max-width: 100%;
       padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(29, 185, 84, 0.4);
+      border: 1px solid rgba(29, 185, 84, 0.45);
       background: rgba(29, 185, 84, 0.16);
       color: #1ed760;
       font-size: 0.85rem;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       font-weight: 700;
       margin-bottom: 10px;
@@ -170,9 +204,15 @@
       fill: currentColor;
       flex-shrink: 0;
     }
+    #device {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
 
     #title {
-      font-size: clamp(1.6rem, 4vw, 2.7rem);
+      font-size: clamp(1.5rem, 3.8vw, 2.5rem);
       font-weight: 700;
       line-height: 1.12;
       display: -webkit-box;
@@ -181,8 +221,8 @@
       overflow: hidden;
     }
     #artist {
-      margin-top: 8px;
-      font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+      margin-top: 6px;
+      font-size: clamp(1.05rem, 2.2vw, 1.4rem);
       color: rgba(255,255,255,0.75);
       white-space: nowrap;
       overflow: hidden;
@@ -191,7 +231,7 @@
 
     /* Seekable Progress Bar */
     #progress-wrap {
-      margin: 10px 0;
+      margin: 8px 0;
     }
     #seek-bar {
       -webkit-appearance: none;
@@ -224,7 +264,7 @@
       cursor: pointer;
     }
     #times {
-      margin-top: 8px;
+      margin-top: 6px;
       display: flex;
       justify-content: space-between;
       font-size: 0.9rem;
@@ -237,11 +277,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
     .btn {
       flex: 1;
-      height: clamp(72px, 18vh, 108px);
+      height: clamp(68px, 18vh, 104px);
       border-radius: 22px;
       border: none;
       background: #1db954;
@@ -265,26 +305,27 @@
       background: #17b34e;
     }
     .btn svg {
-      width: clamp(32px, 7.5vh, 48px);
-      height: clamp(32px, 7.5vh, 48px);
+      width: clamp(32px, 7.5vh, 46px);
+      height: clamp(32px, 7.5vh, 46px);
       fill: currentColor;
     }
 
-    /* Volume & Queue Row */
+    /* Volume & Action Buttons Row */
     #bottom-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-top: 12px;
     }
     #vol-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
+      flex-shrink: 0;
     }
     .vol-btn {
-      width: 68px;
+      width: 52px;
       height: 46px;
       border-radius: 14px;
       border: none;
@@ -301,105 +342,207 @@
       color: #000;
     }
     #vol-label {
-      font-size: 0.95rem;
-      color: rgba(255,255,255,0.75);
-      min-width: 50px;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.78);
+      min-width: 44px;
       text-align: center;
       font-variant-numeric: tabular-nums;
     }
-    #btn-queue {
+    #action-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pill-btn {
       height: 46px;
-      padding: 0 20px;
+      padding: 0 14px;
       border-radius: 14px;
       border: none;
       background: rgba(29, 185, 84, 0.22);
       color: #1ed760;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.15s ease, transform 0.08s ease;
     }
-    #btn-queue:active {
+    .pill-btn:active {
       transform: scale(0.94);
       background: #1db954;
       color: #000;
     }
-    #btn-queue svg {
-      width: 20px;
-      height: 20px;
+    .pill-btn svg {
+      width: 19px;
+      height: 19px;
       fill: currentColor;
+      flex-shrink: 0;
     }
 
-    /* Shared Overlay Styles (Queue & Devices) */
+    /* Shared Overlay Styles */
     .overlay {
       position: fixed;
       inset: 0;
       z-index: 20;
-      background: rgba(8, 8, 8, 0.94);
+      background: rgba(8, 8, 8, 0.96);
       backdrop-filter: blur(18px);
       display: none;
       flex-direction: column;
-      padding: 24px 32px;
+      padding: 18px 26px 20px;
     }
     .overlay.visible { display: flex; }
     .overlay-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid rgba(255,255,255,0.12);
+      flex-shrink: 0;
     }
     .overlay-header h2 {
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: #1ed760;
+      white-space: nowrap;
     }
-    .overlay-close {
-      height: 44px;
-      padding: 0 18px;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .overlay-close, .overlay-back {
+      height: 42px;
+      padding: 0 16px;
       border-radius: 12px;
       border: none;
       background: #1db954;
       color: #000;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
     }
+    .overlay-back {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      display: none;
+    }
+    .overlay-back.visible { display: inline-flex; align-items: center; }
+
+    /* Tabs inside overlays */
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.82);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #1db954;
+      border-color: #1db954;
+      color: #000;
+      font-weight: 700;
+    }
+    .tab-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* Context Sub-bar inside Playlist / Album View */
+    #queue-meta-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(29, 185, 84, 0.12);
+      border: 1px solid rgba(29, 185, 84, 0.3);
+      flex-shrink: 0;
+    }
+    #queue-meta-bar.visible { display: flex; }
+    #queue-context-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    #btn-play-context {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: none;
+      background: #1ed760;
+      color: #000;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .overlay-list {
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-right: 6px;
+      gap: 8px;
+      padding-right: 4px;
     }
     .q-item, .d-item {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       border-radius: 14px;
       background: rgba(255,255,255,0.06);
-    }
-    .d-item {
-      cursor: pointer;
       border: 1px solid transparent;
-      transition: background 0.15s ease, transform 0.08s ease;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
     }
-    .d-item:active {
-      transform: scale(0.98);
+    .q-item:active, .d-item:active {
+      transform: scale(0.985);
       background: rgba(29, 185, 84, 0.28);
+    }
+    .q-item.disabled {
+      opacity: 0.42;
+      cursor: default;
+      pointer-events: none;
+    }
+    .q-item.loading {
+      opacity: 0.55;
+      pointer-events: none;
     }
     .q-item.now, .d-item.active {
       background: rgba(29, 185, 84, 0.18);
       border: 1px solid rgba(29, 185, 84, 0.45);
     }
     .q-num {
-      width: 26px;
+      width: 28px;
       text-align: center;
       color: rgba(255,255,255,0.5);
       font-size: 0.9rem;
@@ -408,26 +551,31 @@
     }
     .q-item.now .q-num { color: #1ed760; font-weight: 700; }
     .q-cover {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 8px;
       object-fit: cover;
+      background: #1a1a1a;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1ed760;
     }
     .q-meta, .d-meta {
       flex: 1;
       min-width: 0;
     }
     .q-title, .d-name {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .d-item.active .d-name { color: #1ed760; }
+    .d-item.active .d-name, .q-item.now .q-title { color: #1ed760; }
     .q-artist, .d-type {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: rgba(255,255,255,0.68);
       white-space: nowrap;
       overflow: hidden;
@@ -443,16 +591,155 @@
       color: #1ed760;
       font-weight: 700;
     }
+
+    /* Library / Recently Played Grid */
+    #library-content {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 4px;
+    }
+    .section-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin: 4px 0 10px;
+    }
+    .section-label.spaced {
+      margin-top: 22px;
+    }
+    .lib-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+    }
+    .lib-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+    .lib-card:active {
+      transform: scale(0.96);
+      background: rgba(29, 185, 84, 0.24);
+    }
+    .lib-cover-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lib-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lib-placeholder {
+      width: 44px;
+      height: 44px;
+      fill: #1ed760;
+      opacity: 0.85;
+    }
+    .lib-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.72);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .lib-open-btn {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,0.8);
+      color: #1ed760;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .lib-open-btn:active {
+      background: #1db954;
+      color: #000;
+    }
+    .lib-open-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    .lib-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lib-sub {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.62);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .recent-tracks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .load-more-btn {
+      margin: 8px auto 12px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(29, 185, 84, 0.5);
+      background: rgba(29, 185, 84, 0.14);
+      color: #1ed760;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .empty-msg {
-      color: rgba(255,255,255,0.6);
-      font-size: 1rem;
+      color: rgba(255,255,255,0.68);
+      font-size: 0.98rem;
       text-align: center;
-      margin-top: 40px;
+      margin: 36px auto;
+      max-width: 520px;
       line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
     }
   </style>
 </head>
 <body>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <!-- Login / Setup -->
   <div id="setup">
@@ -473,12 +760,12 @@
   <!-- Active Player -->
   <div id="player">
     <div id="bg-blur"></div>
-    <div id="art-wrap"><img id="art" src="" alt="Album Cover" /></div>
+    <div id="art-wrap"><img id="art" src="" alt="Album Cover" style="display:none;" /></div>
     <div id="info-controls">
       <div id="meta">
         <button id="btn-device" aria-label="Wiedergabegerät wählen">
           <svg viewBox="0 0 24 24"><path d="M17 2H7C5.9 2 5 2.9 5 4v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-5 3c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 14c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
-          <span>Gerät</span>
+          <span id="device">Gerät wählen</span>
         </button>
         <div id="title">–</div>
         <div id="artist">–</div>
@@ -509,20 +796,36 @@
             <button class="vol-btn" id="vol-up">+</button>
           </div>
 
-          <button id="btn-queue" aria-label="Nächste Songs anzeigen">
-            <svg viewBox="0 0 24 24"><path d="M3 6h14v2H3V6zm0 5h14v2H3v-2zm0 5h10v2H3v-2zm15 0h3v-3h2v3h3v2h-3v3h-2v-3h-3v-2z"/></svg>
-            Liste
-          </button>
+          <div id="action-btns">
+            <button class="pill-btn" id="btn-recent" aria-label="Zuletzt gehört, Playlists und Alben">
+              <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+              Zuletzt
+            </button>
+            <button class="pill-btn" id="btn-queue" aria-label="Playlist und Warteschlange anzeigen">
+              <svg viewBox="0 0 24 24"><path d="M3 6h14v2H3V6zm0 5h14v2H3v-2zm0 5h10v2H3v-2zm15 0h3v-3h2v3h3v2h-3v3h-2v-3h-3v-2z"/></svg>
+              Liste
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Queue Overlay -->
+  <!-- Queue & Playlist Overlay -->
   <div id="queue-overlay" class="overlay">
     <div class="overlay-header">
-      <h2>Nächste Songs</h2>
-      <button id="btn-queue-close" class="overlay-close">Schließen</button>
+      <div class="tabs" id="queue-tabs">
+        <button class="tab-btn" id="tab-q-context">Playlist</button>
+        <button class="tab-btn" id="tab-q-queue">Warteschlange</button>
+      </div>
+      <div class="header-actions">
+        <button id="btn-queue-back" class="overlay-back">Zurück</button>
+        <button id="btn-queue-close" class="overlay-close">Schließen</button>
+      </div>
+    </div>
+    <div id="queue-meta-bar">
+      <div id="queue-context-title">–</div>
+      <button id="btn-play-context">▶ Abspielen</button>
     </div>
     <div id="queue-list" class="overlay-list"></div>
   </div>
@@ -536,8 +839,29 @@
     <div id="device-list" class="overlay-list"></div>
   </div>
 
+  <!-- Library / Recently Played Overlay -->
+  <div id="library-overlay" class="overlay">
+    <div class="overlay-header">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-lib-recent">Zuletzt</button>
+        <button class="tab-btn" id="tab-lib-playlists">Playlists</button>
+        <button class="tab-btn" id="tab-lib-albums">Alben</button>
+      </div>
+      <button id="btn-lib-close" class="overlay-close">Schließen</button>
+    </div>
+    <div id="library-content"></div>
+  </div>
+
   <script>
-    const SCOPES = 'user-read-playback-state user-modify-playback-state user-read-currently-playing';
+    const SCOPES = [
+      'user-read-playback-state',
+      'user-modify-playback-state',
+      'user-read-currently-playing',
+      'user-read-recently-played',
+      'playlist-read-private',
+      'playlist-read-collaborative',
+      'user-library-read'
+    ].join(' ');
     const REDIRECT_URI = window.location.origin + window.location.pathname;
     const PAUSE_TIMEOUT_MS = 60000;
 
@@ -546,6 +870,7 @@
     let currentVolume = 50;
     let isPlaying = false;
     let isSeeking = false;
+    let isSwitchingTrack = false;
     let hasTrackData = false;
     let manualWake = false;
     let pausedAt = null;
@@ -553,15 +878,56 @@
     let durationMs = 1;
     let lastTick = Date.now();
     let pollTimer = null;
+    let toastTimer = null;
+    let lastWakeBump = 0;
+
     let lastDeviceId = localStorage.getItem('sp_last_device_id') || null;
+    let lastDeviceName = localStorage.getItem('sp_last_device_name') || '';
     let hasActiveDevice = false;
+
+    let currentTrackUri = null;
+    let currentContext = null; // { type, uri, name }
+    let browseContext = null;  // context currently opened in the Liste overlay
+    let queueActiveTab = 'queue'; // 'context' | 'queue'
+    let openedFromLibrary = false;
+    let libraryActiveTab = 'recent'; // 'recent' | 'playlists' | 'albums'
 
     const seekBar = document.getElementById('seek-bar');
     const iconPlay = document.getElementById('icon-play');
+    const deviceLabel = document.getElementById('device');
+    const artEl = document.getElementById('art');
     const queueOverlay = document.getElementById('queue-overlay');
     const queueList = document.getElementById('queue-list');
+    const queueMetaBar = document.getElementById('queue-meta-bar');
+    const queueContextTitle = document.getElementById('queue-context-title');
+    const btnPlayContext = document.getElementById('btn-play-context');
+    const tabQContext = document.getElementById('tab-q-context');
+    const tabQQueue = document.getElementById('tab-q-queue');
+    const btnQueueBack = document.getElementById('btn-queue-back');
     const deviceOverlay = document.getElementById('device-overlay');
     const deviceList = document.getElementById('device-list');
+    const libraryOverlay = document.getElementById('library-overlay');
+    const libraryContent = document.getElementById('library-content');
+    const tabLibRecent = document.getElementById('tab-lib-recent');
+    const tabLibPlaylists = document.getElementById('tab-lib-playlists');
+    const tabLibAlbums = document.getElementById('tab-lib-albums');
+    const toastEl = document.getElementById('toast');
+
+    if (lastDeviceName) deviceLabel.textContent = lastDeviceName;
+
+    function showToast(msg, isError = false) {
+      toastEl.textContent = msg;
+      toastEl.classList.toggle('error', isError);
+      toastEl.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('visible'), isError ? 4200 : 2500);
+    }
+
+    function extractSpotifyId(uri) {
+      if (!uri) return '';
+      const parts = uri.split(':');
+      return parts[parts.length - 1] || '';
+    }
 
     function updateSeekUI(ms) {
       const pct = Math.max(0, Math.min(100, (ms / durationMs) * 100));
@@ -600,9 +966,17 @@
       btoa(String.fromCharCode(...new Uint8Array(buf)))
         .replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
 
-    async function startAuth() {
-      const clientId = document.getElementById('client-id-input').value.trim();
-      if (!clientId) return alert('Bitte Client ID eingeben.');
+    async function startAuth(forceDialog = false) {
+      const inputVal = document.getElementById('client-id-input').value.trim();
+      const clientId = inputVal || localStorage.getItem('sp_client_id') || '';
+      if (!clientId) {
+        document.getElementById('player').classList.remove('visible');
+        document.getElementById('aod').classList.remove('visible');
+        libraryOverlay.classList.remove('visible');
+        queueOverlay.classList.remove('visible');
+        document.getElementById('setup').style.display = 'flex';
+        return alert('Bitte Client ID eingeben.');
+      }
       localStorage.setItem('sp_client_id', clientId);
 
       const verifier = randomStr(64);
@@ -617,6 +991,7 @@
         code_challenge: challenge,
         redirect_uri: REDIRECT_URI
       });
+      if (forceDialog) params.set('show_dialog', 'true');
       window.location = `https://accounts.spotify.com/authorize?${params}`;
     }
 
@@ -663,7 +1038,13 @@
     function saveTokens(data) {
       localStorage.setItem('sp_access_token', data.access_token);
       if (data.refresh_token) localStorage.setItem('sp_refresh_token', data.refresh_token);
+      if (data.scope) localStorage.setItem('sp_scopes', data.scope);
       localStorage.setItem('sp_expires_at', Date.now() + (data.expires_in - 60) * 1000);
+    }
+
+    function hasScope(scope) {
+      const saved = (localStorage.getItem('sp_scopes') || '').split(/\s+/);
+      return saved.includes(scope);
     }
 
     async function getToken() {
@@ -674,16 +1055,46 @@
       return localStorage.getItem('sp_access_token');
     }
 
-    async function api(endpoint, method = 'GET', body = null) {
+    async function api(endpoint, method = 'GET', body = null, isRetry = false) {
       const token = await getToken();
       if (!token) return null;
+      const url = endpoint.startsWith('https://api.spotify.com/')
+        ? endpoint
+        : `https://api.spotify.com/v1${endpoint}`;
       const headers = { Authorization: `Bearer ${token}` };
       const opts = { method, headers };
       if (body !== null) {
         headers['Content-Type'] = 'application/json';
         opts.body = JSON.stringify(body);
       }
-      return fetch(`https://api.spotify.com/v1${endpoint}`, opts);
+      const res = await fetch(url, opts);
+      if (res.status === 401 && !isRetry) {
+        const ok = await refreshToken();
+        if (ok) return api(endpoint, method, body, true);
+      }
+      return res;
+    }
+
+    async function readErrorMessage(res) {
+      if (!res) return 'Keine Verbindung zu Spotify.';
+      try {
+        const err = await res.json();
+        return err?.error?.message || `Fehler ${res.status}`;
+      } catch (e) {
+        return `Fehler ${res.status}`;
+      }
+    }
+
+    async function startPlayback(body = null) {
+      let endpoint = '/me/player/play';
+      if (!hasActiveDevice && lastDeviceId) {
+        endpoint += `?device_id=${encodeURIComponent(lastDeviceId)}`;
+      }
+      let res = await api(endpoint, 'PUT', body);
+      if (res && res.status === 404 && hasActiveDevice && lastDeviceId) {
+        res = await api(`/me/player/play?device_id=${encodeURIComponent(lastDeviceId)}`, 'PUT', body);
+      }
+      return res;
     }
 
     function fmtTime(ms) {
@@ -698,22 +1109,61 @@
       if (!showPlayer) {
         queueOverlay.classList.remove('visible');
         deviceOverlay.classList.remove('visible');
+        libraryOverlay.classList.remove('visible');
       }
       updatePlayIcon();
     }
 
-    function renderQueueItem(item, indexLabel, isNow) {
+    function renderReauthPrompt(container, message) {
+      container.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'empty-msg';
+      const p = document.createElement('div');
+      p.textContent = message;
+      const btn = document.createElement('button');
+      btn.className = 'cta-btn';
+      btn.textContent = 'Jetzt neu verbinden';
+      btn.onclick = () => startAuth(true);
+      box.append(p, btn);
+      container.appendChild(box);
+    }
+
+    function createCoverThumb(imgUrl, fallbackChar = '♪') {
+      if (imgUrl) {
+        const img = document.createElement('img');
+        img.className = 'q-cover';
+        img.src = imgUrl;
+        img.alt = '';
+        return img;
+      }
+      const ph = document.createElement('div');
+      ph.className = 'q-cover';
+      ph.textContent = fallbackChar;
+      return ph;
+    }
+
+    function renderQueueItem(item, indexLabel, isNow, onClick = null, fallbackImg = '') {
+      const isPlayable = isNow || Boolean(item && !item.is_local && item.uri && !item.uri.startsWith('spotify:local:'));
       const row = document.createElement('div');
-      row.className = isNow ? 'q-item now' : 'q-item';
+      if (isNow) {
+        row.className = 'q-item now';
+      } else if (!isPlayable) {
+        row.className = 'q-item disabled';
+      } else {
+        row.className = 'q-item';
+      }
 
       const num = document.createElement('div');
       num.className = 'q-num';
       num.textContent = indexLabel;
 
-      const img = document.createElement('img');
-      img.className = 'q-cover';
-      img.src = item.album?.images?.[item.album.images.length - 1]?.url || item.album?.images?.[0]?.url || '';
-      img.alt = '';
+      const imgUrl =
+        item.album?.images?.[item.album.images.length - 1]?.url ||
+        item.album?.images?.[0]?.url ||
+        item.images?.[0]?.url ||
+        fallbackImg ||
+        '';
+      const thumb = createCoverThumb(imgUrl);
 
       const meta = document.createElement('div');
       meta.className = 'q-meta';
@@ -724,7 +1174,7 @@
 
       const artist = document.createElement('div');
       artist.className = 'q-artist';
-      artist.textContent = (item.artists || []).map(a => a.name).join(', ');
+      artist.textContent = (item.artists || []).map(a => a.name).join(', ') || item.show?.name || '';
 
       meta.append(title, artist);
 
@@ -732,12 +1182,151 @@
       dur.className = 'q-dur';
       dur.textContent = fmtTime(item.duration_ms || 0);
 
-      row.append(num, img, meta, dur);
+      row.append(num, thumb, meta, dur);
+
+      if (isPlayable && typeof onClick === 'function') {
+        row.onclick = () => onClick(row);
+      }
+
       return row;
     }
 
+    async function handlePlayResponse(res, successTitle, closeOverlays = true) {
+      if (!res) {
+        showToast('Nicht mit Spotify verbunden.', true);
+        return false;
+      }
+      if (res.status === 404) {
+        queueOverlay.classList.remove('visible');
+        libraryOverlay.classList.remove('visible');
+        deviceOverlay.classList.add('visible');
+        loadDevices();
+        showToast('Kein aktives Gerät – wähle eins aus.', true);
+        return false;
+      }
+      if (!res.ok) {
+        const msg = await readErrorMessage(res);
+        showToast(msg, true);
+        return false;
+      }
+      isPlaying = true;
+      pausedAt = null;
+      if (closeOverlays) {
+        queueOverlay.classList.remove('visible');
+        libraryOverlay.classList.remove('visible');
+      }
+      if (successTitle) showToast(`Starte: ${successTitle}`);
+      setTimeout(poll, 450);
+      setTimeout(poll, 1400);
+      return true;
+    }
+
+    async function playFromQueue(upcoming, index, rowEl) {
+      if (isSwitchingTrack) return;
+      const item = upcoming[index];
+      if (!item || item.is_local || !item.uri || item.uri.startsWith('spotify:local:')) return;
+
+      bumpAwake();
+      isSwitchingTrack = true;
+      if (rowEl) rowEl.classList.add('loading');
+
+      try {
+        let res = null;
+        if (index === 0 && isPlaying) {
+          res = await api('/me/player/next', 'POST');
+        } else {
+          // 1) Try keeping the active playlist/album context intact
+          if (currentContext && (currentContext.type === 'playlist' || currentContext.type === 'album') && currentContext.uri) {
+            res = await startPlayback({
+              context_uri: currentContext.uri,
+              offset: { uri: item.uri },
+              position_ms: 0
+            });
+          }
+
+          // 2) Fallback: play list of URIs starting at tapped track
+          if (!res || res.status === 400 || res.status === 403) {
+            const targetType = item.uri.split(':')[1];
+            const uris = upcoming
+              .slice(index, index + 50)
+              .filter(t => t && !t.is_local && t.uri && t.uri.startsWith(`spotify:${targetType}:`))
+              .map(t => t.uri);
+            res = await startPlayback({ uris, position_ms: 0 });
+            if (res && res.status === 400) {
+              res = await startPlayback({ uris: [item.uri], position_ms: 0 });
+            }
+          }
+        }
+        await handlePlayResponse(res, item.name);
+      } catch (e) {
+        showToast('Fehler beim Starten des Songs.', true);
+      } finally {
+        isSwitchingTrack = false;
+        if (rowEl) rowEl.classList.remove('loading');
+      }
+    }
+
+    async function playFromContext(target, track, rawIndex, rowEl) {
+      if (isSwitchingTrack) return;
+      if (!track || track.is_local || !track.uri || track.uri.startsWith('spotify:local:')) return;
+
+      bumpAwake();
+      isSwitchingTrack = true;
+      if (rowEl) rowEl.classList.add('loading');
+
+      try {
+        let res = await startPlayback({
+          context_uri: target.uri,
+          offset: { uri: track.uri },
+          position_ms: 0
+        });
+        if (res && res.status === 400 && typeof rawIndex === 'number') {
+          res = await startPlayback({
+            context_uri: target.uri,
+            offset: { position: rawIndex },
+            position_ms: 0
+          });
+        }
+        if (res && res.status === 400) {
+          res = await startPlayback({ uris: [track.uri], position_ms: 0 });
+        }
+        await handlePlayResponse(res, track.name);
+      } catch (e) {
+        showToast('Fehler beim Starten des Songs.', true);
+      } finally {
+        isSwitchingTrack = false;
+        if (rowEl) rowEl.classList.remove('loading');
+      }
+    }
+
+    async function playContext(uri, name) {
+      if (isSwitchingTrack) return;
+      bumpAwake();
+      isSwitchingTrack = true;
+      try {
+        const res = await startPlayback({ context_uri: uri, position_ms: 0 });
+        await handlePlayResponse(res, name);
+      } catch (e) {
+        showToast('Fehler beim Starten.', true);
+      } finally {
+        isSwitchingTrack = false;
+      }
+    }
+
+    function updateQueueTabsUI() {
+      const canBrowseContext = Boolean(browseContext && (browseContext.type === 'playlist' || browseContext.type === 'album'));
+      tabQContext.disabled = !canBrowseContext;
+      tabQContext.textContent = browseContext?.type === 'album' ? 'Album' : 'Playlist';
+      tabQContext.classList.toggle('active', queueActiveTab === 'context' && canBrowseContext);
+      tabQQueue.classList.toggle('active', queueActiveTab === 'queue' || !canBrowseContext);
+      btnQueueBack.classList.toggle('visible', openedFromLibrary);
+      queueMetaBar.classList.toggle('visible', queueActiveTab === 'context' && canBrowseContext);
+    }
+
     async function loadQueue() {
-      queueList.innerHTML = '<div class="empty-msg">Lade Liste…</div>';
+      queueActiveTab = 'queue';
+      updateQueueTabsUI();
+      queueList.innerHTML = '<div class="empty-msg">Lade Warteschlange…</div>';
       try {
         const res = await api('/me/player/queue');
         if (!res || res.status === 204 || res.status >= 400) {
@@ -748,7 +1337,12 @@
         queueList.innerHTML = '';
 
         if (data.currently_playing) {
-          queueList.appendChild(renderQueueItem(data.currently_playing, '▶', true));
+          queueList.appendChild(
+            renderQueueItem(data.currently_playing, '▶', true, () => {
+              bumpAwake();
+              queueOverlay.classList.remove('visible');
+            })
+          );
         }
 
         const upcoming = data.queue || [];
@@ -761,13 +1355,191 @@
         }
 
         upcoming.forEach((item, i) => {
-          queueList.appendChild(renderQueueItem(item, String(i + 1), false));
+          queueList.appendChild(
+            renderQueueItem(item, String(i + 1), false, (row) => playFromQueue(upcoming, i, row))
+          );
         });
+      } catch (e) {
+        queueList.innerHTML = '<div class="empty-msg">Fehler beim Laden der Warteschlange.</div>';
+      }
+    }
+
+    async function appendTracksPage(url, target, albumFallbackImg, startOffset, btnToRemove) {
+      if (btnToRemove) btnToRemove.remove();
+      try {
+        const res = await api(url);
+        if (!res || !res.ok) return;
+        const data = await res.json();
+        const items = data.items || [];
+        items.forEach((entry, idx) => {
+          const track = target.type === 'album' ? entry : (entry?.track || entry?.item);
+          if (!track) return;
+          const rawIndex = startOffset + idx;
+          const isNow = Boolean(currentTrackUri && track.uri === currentTrackUri);
+          queueList.appendChild(
+            renderQueueItem(
+              track,
+              isNow ? '▶' : String(rawIndex + 1),
+              isNow,
+              (row) => playFromContext(target, track, rawIndex, row),
+              albumFallbackImg
+            )
+          );
+        });
+
+        if (data.next && data.next.startsWith('https://api.spotify.com/')) {
+          const moreBtn = document.createElement('button');
+          moreBtn.className = 'load-more-btn';
+          moreBtn.textContent = 'Weitere Songs laden';
+          moreBtn.onclick = () => {
+            bumpAwake();
+            appendTracksPage(data.next, target, albumFallbackImg, startOffset + items.length, moreBtn);
+          };
+          queueList.appendChild(moreBtn);
+        }
+      } catch (e) {
+        showToast('Weitere Songs konnten nicht geladen werden.', true);
+      }
+    }
+
+    async function loadContextTracks(target) {
+      if (!target || (target.type !== 'playlist' && target.type !== 'album')) {
+        loadQueue();
+        return;
+      }
+      browseContext = target;
+      queueActiveTab = 'context';
+      updateQueueTabsUI();
+      queueContextTitle.textContent = target.name || (target.type === 'album' ? 'Album' : 'Playlist');
+      btnPlayContext.onclick = () => playContext(target.uri, queueContextTitle.textContent);
+      queueList.innerHTML = '<div class="empty-msg">Lade Songs…</div>';
+
+      const id = extractSpotifyId(target.uri);
+      if (!id) {
+        queueList.innerHTML = '<div class="empty-msg">Konnte die ID nicht ermitteln.</div>';
+        return;
+      }
+
+      try {
+        if (target.type === 'album') {
+          const res = await api(`/albums/${encodeURIComponent(id)}`);
+          if (!res || !res.ok) {
+            queueList.innerHTML = '<div class="empty-msg">Album-Titel konnten nicht geladen werden.</div>';
+            return;
+          }
+          const album = await res.json();
+          queueContextTitle.textContent = album.name || target.name || 'Album';
+          target.name = queueContextTitle.textContent;
+          const fallbackImg = album.images?.[album.images.length - 1]?.url || album.images?.[0]?.url || target.image || '';
+          queueList.innerHTML = '';
+
+          const items = album.tracks?.items || [];
+          items.forEach((track, idx) => {
+            if (!track) return;
+            const isNow = Boolean(currentTrackUri && track.uri === currentTrackUri);
+            queueList.appendChild(
+              renderQueueItem(
+                track,
+                isNow ? '▶' : String(idx + 1),
+                isNow,
+                (row) => playFromContext(target, track, idx, row),
+                fallbackImg
+              )
+            );
+          });
+
+          if (album.tracks?.next && album.tracks.next.startsWith('https://api.spotify.com/')) {
+            const moreBtn = document.createElement('button');
+            moreBtn.className = 'load-more-btn';
+            moreBtn.textContent = 'Weitere Songs laden';
+            moreBtn.onclick = () => {
+              bumpAwake();
+              appendTracksPage(album.tracks.next, target, fallbackImg, items.length, moreBtn);
+            };
+            queueList.appendChild(moreBtn);
+          }
+          return;
+        }
+
+        // Playlist metadata + tracks
+        if (!target.name) {
+          api(`/playlists/${encodeURIComponent(id)}?fields=name,images`)
+            .then(r => (r && r.ok ? r.json() : null))
+            .then(meta => {
+              if (meta?.name && browseContext?.uri === target.uri) {
+                target.name = meta.name;
+                queueContextTitle.textContent = meta.name;
+              }
+            })
+            .catch(() => {});
+        }
+
+        const res = await api(`/playlists/${encodeURIComponent(id)}/tracks?limit=100`);
+        if (res && res.status === 403) {
+          if (!hasScope('playlist-read-private')) {
+            renderReauthPrompt(
+              queueList,
+              'Für das Laden von Playlists braucht Spotify einmalig neue Leserechte.'
+            );
+          } else {
+            queueList.innerHTML = '<div class="empty-msg">Spotify sperrt den Zugriff auf die Titelliste dieser Playlist (oft bei von Spotify erstellten oder algorithmischen Playlists). Im Tab „Warteschlange“ kannst du die kommenden Songs trotzdem auswählen.</div>';
+          }
+          return;
+        }
+        if (!res || !res.ok) {
+          const msg = await readErrorMessage(res);
+          queueList.innerHTML = `<div class="empty-msg">Playlist konnte nicht geladen werden (${msg}).</div>`;
+          return;
+        }
+
+        const data = await res.json();
+        const items = data.items || [];
+        queueList.innerHTML = '';
+
+        if (items.length === 0) {
+          queueList.innerHTML = '<div class="empty-msg">Diese Playlist enthält keine Songs.</div>';
+          return;
+        }
+
+        items.forEach((entry, idx) => {
+          const track = entry?.track || entry?.item;
+          if (!track) return;
+          const isNow = Boolean(currentTrackUri && track.uri === currentTrackUri);
+          queueList.appendChild(
+            renderQueueItem(
+              track,
+              isNow ? '▶' : String(idx + 1),
+              isNow,
+              (row) => playFromContext(target, track, idx, row)
+            )
+          );
+        });
+
+        if (data.next && data.next.startsWith('https://api.spotify.com/')) {
+          const moreBtn = document.createElement('button');
+          moreBtn.className = 'load-more-btn';
+          moreBtn.textContent = 'Weitere Songs laden';
+          moreBtn.onclick = () => {
+            bumpAwake();
+            appendTracksPage(data.next, target, '', items.length, moreBtn);
+          };
+          queueList.appendChild(moreBtn);
+        }
       } catch (e) {
         queueList.innerHTML = '<div class="empty-msg">Fehler beim Laden der Liste.</div>';
       }
     }
 
+    function openContextInQueueOverlay(target, fromLibrary = false) {
+      bumpAwake();
+      openedFromLibrary = fromLibrary;
+      browseContext = target;
+      libraryOverlay.classList.remove('visible');
+      queueOverlay.classList.add('visible');
+      loadContextTracks(target);
+    }
+
+    /* Device Picker */
     async function loadDevices() {
       deviceList.innerHTML = '<div class="empty-msg">Suche Geräte…</div>';
       try {
@@ -786,6 +1558,15 @@
         }
 
         devices.forEach((d) => {
+          if (d.is_active) {
+            lastDeviceId = d.id || lastDeviceId;
+            lastDeviceName = d.name;
+            localStorage.setItem('sp_last_device_name', lastDeviceName);
+            if (lastDeviceId) localStorage.setItem('sp_last_device_id', lastDeviceId);
+            deviceLabel.textContent = d.name;
+            hasActiveDevice = true;
+          }
+
           const row = document.createElement('div');
           row.className = d.is_active ? 'd-item active' : 'd-item';
 
@@ -811,8 +1592,18 @@
             bumpAwake();
             if (!d.id) return;
             lastDeviceId = d.id;
+            lastDeviceName = d.name;
+            hasActiveDevice = true;
             localStorage.setItem('sp_last_device_id', d.id);
-            await api('/me/player', 'PUT', { device_ids: [d.id], play: true });
+            localStorage.setItem('sp_last_device_name', d.name);
+            deviceLabel.textContent = d.name;
+            const res = await api('/me/player', 'PUT', { device_ids: [d.id], play: true });
+            if (res && !res.ok) {
+              const msg = await readErrorMessage(res);
+              showToast(msg, true);
+            } else {
+              showToast(`Aktiv: ${d.name}`);
+            }
             deviceOverlay.classList.remove('visible');
             setTimeout(poll, 500);
           };
@@ -824,14 +1615,378 @@
       }
     }
 
+    /* Library / Recently Played */
+    function renderLibraryCard({ type, uri, title, subtitle, image, allowBrowse = true }) {
+      const card = document.createElement('div');
+      card.className = 'lib-card';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'lib-cover-wrap';
+
+      if (image) {
+        const img = document.createElement('img');
+        img.src = image;
+        img.alt = '';
+        wrap.appendChild(img);
+      } else {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('class', 'lib-placeholder');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute(
+          'd',
+          type === 'collection'
+            ? 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'
+            : 'M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z'
+        );
+        svg.appendChild(path);
+        wrap.appendChild(svg);
+      }
+
+      const badge = document.createElement('div');
+      badge.className = 'lib-badge';
+      badge.textContent = type === 'album' ? 'Album' : (type === 'collection' ? 'Favoriten' : 'Playlist');
+      wrap.appendChild(badge);
+
+      if (allowBrowse && (type === 'playlist' || type === 'album')) {
+        const openBtn = document.createElement('button');
+        openBtn.className = 'lib-open-btn';
+        openBtn.setAttribute('aria-label', 'Songs anzeigen');
+        openBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 6h14v2H3V6zm0 5h14v2H3v-2zm0 5h10v2H3v-2zm15 0h3v-3h2v3h3v2h-3v3h-2v-3h-3v-2z"/></svg>';
+        openBtn.onclick = (e) => {
+          e.stopPropagation();
+          openContextInQueueOverlay({ type, uri, name: title, image }, true);
+        };
+        wrap.appendChild(openBtn);
+      }
+
+      const t = document.createElement('div');
+      t.className = 'lib-title';
+      t.textContent = title || '–';
+
+      const s = document.createElement('div');
+      s.className = 'lib-sub';
+      s.textContent = subtitle || '';
+
+      card.append(wrap, t, s);
+      card.onclick = () => playContext(uri, title);
+      return card;
+    }
+
+    function updateLibraryTabsUI() {
+      tabLibRecent.classList.toggle('active', libraryActiveTab === 'recent');
+      tabLibPlaylists.classList.toggle('active', libraryActiveTab === 'playlists');
+      tabLibAlbums.classList.toggle('active', libraryActiveTab === 'albums');
+    }
+
+    async function loadRecentlyPlayed() {
+      libraryActiveTab = 'recent';
+      updateLibraryTabsUI();
+      if (!hasScope('user-read-recently-played')) {
+        renderReauthPrompt(
+          libraryContent,
+          'Für „Zuletzt gehört“ braucht Spotify einmalig neue Leserechte. Deine Client ID bleibt gespeichert.'
+        );
+        return;
+      }
+
+      libraryContent.innerHTML = '<div class="empty-msg">Lade Zuletzt gehört…</div>';
+      try {
+        const res = await api('/me/player/recently-played?limit=50');
+        if (res && res.status === 403) {
+          renderReauthPrompt(
+            libraryContent,
+            'Bitte verbinde dich einmal neu mit Spotify, damit „Zuletzt gehört“ geladen werden darf.'
+          );
+          return;
+        }
+        if (!res || !res.ok) {
+          libraryContent.innerHTML = '<div class="empty-msg">Zuletzt gehört konnte nicht geladen werden.</div>';
+          return;
+        }
+
+        const data = await res.json();
+        const items = data.items || [];
+        if (items.length === 0) {
+          libraryContent.innerHTML = '<div class="empty-msg">Noch keine kürzlich gespielten Titel vorhanden.</div>';
+          return;
+        }
+
+        // Collect unique contexts (playlists, albums, liked songs)
+        const seenCtx = new Set();
+        const contexts = [];
+        const seenTracks = new Set();
+        const recentTracks = [];
+
+        items.forEach((entry) => {
+          const track = entry?.track;
+          if (!track) return;
+          if (track.uri && !seenTracks.has(track.uri) && recentTracks.length < 15) {
+            seenTracks.add(track.uri);
+            recentTracks.push(track);
+          }
+          const ctx = entry.context;
+          if (!ctx || !ctx.uri || seenCtx.has(ctx.uri)) return;
+          if (ctx.type === 'album' || ctx.type === 'playlist' || ctx.type === 'collection') {
+            seenCtx.add(ctx.uri);
+            contexts.push({
+              type: ctx.type,
+              uri: ctx.uri,
+              track
+            });
+          }
+        });
+
+        // Resolve playlist titles/covers in parallel (capped to 16)
+        const resolved = await Promise.all(
+          contexts.slice(0, 16).map(async (c) => {
+            if (c.type === 'album') {
+              const alb = c.track.album || {};
+              return {
+                type: 'album',
+                uri: c.uri,
+                title: alb.name || 'Album',
+                subtitle: (c.track.artists || []).map(a => a.name).join(', '),
+                image: alb.images?.[0]?.url || '',
+                allowBrowse: true
+              };
+            }
+            if (c.type === 'collection') {
+              return {
+                type: 'collection',
+                uri: c.uri,
+                title: 'Lieblingssongs',
+                subtitle: 'Gespeicherte Titel',
+                image: '',
+                allowBrowse: false
+              };
+            }
+            // Playlist
+            const pid = extractSpotifyId(c.uri);
+            const fallbackImg = c.track.album?.images?.[0]?.url || '';
+            try {
+              const pr = await api(`/playlists/${encodeURIComponent(pid)}?fields=name,images,owner(display_name)`);
+              if (pr && pr.ok) {
+                const p = await pr.json();
+                return {
+                  type: 'playlist',
+                  uri: c.uri,
+                  title: p.name || 'Playlist',
+                  subtitle: p.owner?.display_name ? `Von ${p.owner.display_name}` : 'Playlist',
+                  image: p.images?.[0]?.url || fallbackImg,
+                  allowBrowse: true
+                };
+              }
+            } catch (e) {}
+            return {
+              type: 'playlist',
+              uri: c.uri,
+              title: c.track.name ? `Playlist (${c.track.name})` : 'Playlist',
+              subtitle: 'Tippen zum Abspielen',
+              image: fallbackImg,
+              allowBrowse: false
+            };
+          })
+        );
+
+        libraryContent.innerHTML = '';
+
+        if (resolved.length > 0) {
+          const lbl = document.createElement('div');
+          lbl.className = 'section-label';
+          lbl.textContent = 'Playlists & Alben';
+          const grid = document.createElement('div');
+          grid.className = 'lib-grid';
+          resolved.forEach((cardData) => grid.appendChild(renderLibraryCard(cardData)));
+          libraryContent.append(lbl, grid);
+        }
+
+        if (recentTracks.length > 0) {
+          const tLbl = document.createElement('div');
+          tLbl.className = resolved.length > 0 ? 'section-label spaced' : 'section-label';
+          tLbl.textContent = 'Zuletzt gespielte Songs';
+          const tList = document.createElement('div');
+          tList.className = 'recent-tracks-list';
+          recentTracks.forEach((track, i) => {
+            tList.appendChild(
+              renderQueueItem(track, String(i + 1), false, async (row) => {
+                if (isSwitchingTrack) return;
+                bumpAwake();
+                isSwitchingTrack = true;
+                row.classList.add('loading');
+                try {
+                  const pr = await startPlayback({ uris: [track.uri], position_ms: 0 });
+                  await handlePlayResponse(pr, track.name);
+                } finally {
+                  isSwitchingTrack = false;
+                  row.classList.remove('loading');
+                }
+              })
+            );
+          });
+          libraryContent.append(tLbl, tList);
+        }
+      } catch (e) {
+        libraryContent.innerHTML = '<div class="empty-msg">Fehler beim Laden von „Zuletzt gehört“.</div>';
+      }
+    }
+
+    async function loadUserPlaylists() {
+      libraryActiveTab = 'playlists';
+      updateLibraryTabsUI();
+      if (!hasScope('playlist-read-private')) {
+        renderReauthPrompt(
+          libraryContent,
+          'Für deine Playlists braucht Spotify einmalig neue Leserechte.'
+        );
+        return;
+      }
+
+      libraryContent.innerHTML = '<div class="empty-msg">Lade Playlists…</div>';
+      try {
+        const res = await api('/me/playlists?limit=50');
+        if (res && res.status === 403) {
+          renderReauthPrompt(
+            libraryContent,
+            'Bitte verbinde dich einmal neu mit Spotify, um deine Playlists anzuzeigen.'
+          );
+          return;
+        }
+        if (!res || !res.ok) {
+          libraryContent.innerHTML = '<div class="empty-msg">Playlists konnten nicht geladen werden.</div>';
+          return;
+        }
+        const data = await res.json();
+        const playlists = (data.items || []).filter(Boolean);
+        libraryContent.innerHTML = '';
+
+        if (playlists.length === 0) {
+          libraryContent.innerHTML = '<div class="empty-msg">Keine Playlists gefunden.</div>';
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'lib-grid';
+        playlists.forEach((p) => {
+          const trackCount = p.tracks?.total;
+          const subtitle = typeof trackCount === 'number'
+            ? `${trackCount} Songs`
+            : (p.owner?.display_name || 'Playlist');
+          grid.appendChild(
+            renderLibraryCard({
+              type: 'playlist',
+              uri: p.uri,
+              title: p.name,
+              subtitle,
+              image: p.images?.[0]?.url || '',
+              allowBrowse: true
+            })
+          );
+        });
+        libraryContent.appendChild(grid);
+      } catch (e) {
+        libraryContent.innerHTML = '<div class="empty-msg">Fehler beim Laden der Playlists.</div>';
+      }
+    }
+
+    async function loadUserAlbums() {
+      libraryActiveTab = 'albums';
+      updateLibraryTabsUI();
+      if (!hasScope('user-library-read')) {
+        renderReauthPrompt(
+          libraryContent,
+          'Für deine gespeicherten Alben braucht Spotify einmalig neue Leserechte.'
+        );
+        return;
+      }
+
+      libraryContent.innerHTML = '<div class="empty-msg">Lade Alben…</div>';
+      try {
+        const res = await api('/me/albums?limit=50');
+        if (res && res.status === 403) {
+          renderReauthPrompt(
+            libraryContent,
+            'Bitte verbinde dich einmal neu mit Spotify, um deine Alben anzuzeigen.'
+          );
+          return;
+        }
+        if (!res || !res.ok) {
+          libraryContent.innerHTML = '<div class="empty-msg">Alben konnten nicht geladen werden.</div>';
+          return;
+        }
+        const data = await res.json();
+        const albums = (data.items || []).map(x => x?.album).filter(Boolean);
+        libraryContent.innerHTML = '';
+
+        if (albums.length === 0) {
+          libraryContent.innerHTML = '<div class="empty-msg">Keine gespeicherten Alben gefunden.</div>';
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'lib-grid';
+        albums.forEach((alb) => {
+          grid.appendChild(
+            renderLibraryCard({
+              type: 'album',
+              uri: alb.uri,
+              title: alb.name,
+              subtitle: (alb.artists || []).map(a => a.name).join(', '),
+              image: alb.images?.[0]?.url || '',
+              allowBrowse: true
+            })
+          );
+        });
+        libraryContent.appendChild(grid);
+      } catch (e) {
+        libraryContent.innerHTML = '<div class="empty-msg">Fehler beim Laden der Alben.</div>';
+      }
+    }
+
+    /* Button Events */
     document.getElementById('btn-queue').onclick = () => {
       bumpAwake();
+      openedFromLibrary = false;
       queueOverlay.classList.add('visible');
+      if (currentContext && (currentContext.type === 'playlist' || currentContext.type === 'album')) {
+        browseContext = { ...currentContext };
+        loadContextTracks(browseContext);
+      } else {
+        browseContext = null;
+        loadQueue();
+      }
+    };
+    tabQContext.onclick = () => {
+      bumpAwake();
+      if (browseContext) loadContextTracks(browseContext);
+    };
+    tabQQueue.onclick = () => {
+      bumpAwake();
       loadQueue();
+    };
+    btnQueueBack.onclick = () => {
+      bumpAwake();
+      queueOverlay.classList.remove('visible');
+      libraryOverlay.classList.add('visible');
     };
     document.getElementById('btn-queue-close').onclick = () => {
       bumpAwake();
       queueOverlay.classList.remove('visible');
+    };
+
+    document.getElementById('btn-recent').onclick = () => {
+      bumpAwake();
+      libraryOverlay.classList.add('visible');
+      if (libraryActiveTab === 'playlists') loadUserPlaylists();
+      else if (libraryActiveTab === 'albums') loadUserAlbums();
+      else loadRecentlyPlayed();
+    };
+    tabLibRecent.onclick = () => { bumpAwake(); loadRecentlyPlayed(); };
+    tabLibPlaylists.onclick = () => { bumpAwake(); loadUserPlaylists(); };
+    tabLibAlbums.onclick = () => { bumpAwake(); loadUserAlbums(); };
+    document.getElementById('btn-lib-close').onclick = () => {
+      bumpAwake();
+      libraryOverlay.classList.remove('visible');
     };
 
     document.getElementById('btn-device').onclick = () => {
@@ -843,6 +1998,12 @@
       bumpAwake();
       deviceOverlay.classList.remove('visible');
     };
+
+    // Keep display awake while browsing/scrolling overlays
+    [queueOverlay, libraryOverlay, deviceOverlay].forEach((ov) => {
+      ov.addEventListener('touchstart', bumpAwake, { passive: true });
+      ov.addEventListener('scroll', bumpAwake, { passive: true, capture: true });
+    });
 
     document.getElementById('aod').addEventListener('click', () => {
       pausedAt = Date.now();
@@ -900,6 +2061,7 @@
         if (!res || res.status === 204 || res.status >= 400) {
           isPlaying = false;
           hasActiveDevice = false;
+          deviceLabel.textContent = lastDeviceName || 'Gerät wählen';
           if (pausedAt === null) pausedAt = Date.now();
           const stayAwake = (Date.now() - pausedAt) < PAUSE_TIMEOUT_MS;
           if (!stayAwake) manualWake = false;
@@ -913,16 +2075,43 @@
           lastDeviceId = data.device.id;
           localStorage.setItem('sp_last_device_id', lastDeviceId);
         }
+        if (data.device?.name) {
+          lastDeviceName = data.device.name;
+          localStorage.setItem('sp_last_device_name', lastDeviceName);
+          deviceLabel.textContent = lastDeviceName;
+        } else {
+          deviceLabel.textContent = lastDeviceName || 'Gerät wählen';
+        }
+
+        if (data.context?.uri) {
+          if (!currentContext || currentContext.uri !== data.context.uri) {
+            currentContext = {
+              type: data.context.type,
+              uri: data.context.uri,
+              name: ''
+            };
+          }
+        } else if (data.item) {
+          currentContext = null;
+        }
 
         const item = data.item;
+        currentTrackUri = item?.uri || null;
 
         if (item) {
           hasTrackData = true;
-          const img = item.album.images[0]?.url || '';
-          document.getElementById('art').src = img;
-          document.getElementById('bg-blur').style.backgroundImage = `url("${img}")`;
+          const img = item.album?.images?.[0]?.url || item.images?.[0]?.url || '';
+          if (img) {
+            artEl.src = img;
+            artEl.style.display = 'block';
+            document.getElementById('bg-blur').style.backgroundImage = `url("${img}")`;
+          } else {
+            artEl.style.display = 'none';
+            document.getElementById('bg-blur').style.backgroundImage = 'none';
+          }
           document.getElementById('title').textContent = item.name;
-          document.getElementById('artist').textContent = item.artists.map(a => a.name).join(', ');
+          document.getElementById('artist').textContent =
+            (item.artists || []).map(a => a.name).join(', ') || item.show?.name || '';
 
           if (!isSeeking) {
             progressMs = data.progress_ms || 0;
@@ -963,7 +2152,11 @@
     }
 
     function bumpAwake() {
-      if (!isPlaying) pausedAt = Date.now();
+      const now = Date.now();
+      if (!isPlaying && now - lastWakeBump > 400) {
+        pausedAt = now;
+        lastWakeBump = now;
+      }
     }
 
     document.getElementById('btn-prev').onclick = async () => {
@@ -980,19 +2173,11 @@
       bumpAwake();
       if (isPlaying) {
         await api('/me/player/pause', 'PUT');
+        setTimeout(poll, 350);
       } else {
-        let endpoint = '/me/player/play';
-        if (!hasActiveDevice && lastDeviceId) {
-          endpoint += `?device_id=${encodeURIComponent(lastDeviceId)}`;
-        }
-        const res = await api(endpoint, 'PUT');
-        if (!res || res.status === 404 || res.status >= 400) {
-          deviceOverlay.classList.add('visible');
-          loadDevices();
-          return;
-        }
+        const res = await startPlayback();
+        await handlePlayResponse(res, '');
       }
-      setTimeout(poll, 500);
     };
     async function changeVol(delta) {
       bumpAwake();
@@ -1003,7 +2188,7 @@
     document.getElementById('vol-down').onclick = () => changeVol(-10);
     document.getElementById('vol-up').onclick = () => changeVol(10);
 
-    document.getElementById('login-btn').onclick = startAuth;
+    document.getElementById('login-btn').onclick = () => startAuth(true);
 
     (async () => {
       const code = new URLSearchParams(window.location.search).get('code');
