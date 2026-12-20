@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>Spotify Now Playing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Setup / Login Screen */
+    #setup {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      gap: 16px;
+      padding: 24px;
+      text-align: center;
+      background: #090909;
+    }
+    #setup h1 { font-size: 1.5rem; font-weight: 600; }
+    #setup p { color: #999; font-size: 0.9rem; max-width: 480px; line-height: 1.4; }
+    #setup input {
+      width: 100%;
+      max-width: 380px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #333;
+      background: #161616;
+      color: #fff;
+      font-size: 1rem;
+    }
+    #setup button {
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      background: #1db954;
+      color: #000;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Always-On-Display Clock (Idle) */
+    #aod {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.6s ease;
+      cursor: pointer;
+    }
+    #aod.visible { display: flex; }
+    #clock-wrap {
+      text-align: center;
+      transition: transform 2s ease;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    #clock {
+      font-size: clamp(4.5rem, 16vw, 9rem);
+      font-weight: 200;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    #date {
+      margin-top: 10px;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #aaa;
+    }
+
+    /* Active Now Playing Screen */
+    #player {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      gap: 32px;
+      padding: 28px 36px;
+      background: #000;
+      overflow: hidden;
+    }
+    #player.visible { display: flex; }
+
+    #bg-blur {
+      position: absolute;
+      inset: -40px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(55px) brightness(0.32);
+      transform: scale(1.1);
+      z-index: 0;
+      transition: background-image 0.6s ease;
+    }
+
+    #art-wrap {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      height: 82vh;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    #art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #info-controls {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-width: 0;
+      height: 82vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #meta { min-width: 0; }
+
+    /* Clean Device Button without hostname */
+    #btn-device {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(29, 185, 84, 0.4);
+      background: rgba(29, 185, 84, 0.16);
+      color: #1ed760;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+    #btn-device:active {
+      transform: scale(0.95);
+      background: #1db954;
+      color: #000;
+    }
+    #btn-device svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    #title {
+      font-size: clamp(1.6rem, 4vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.12;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    #artist {
+      margin-top: 8px;
+      font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+      color: rgba(255,255,255,0.75);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Seekable Progress Bar */
+    #progress-wrap {
+      margin: 10px 0;
+    }
+    #seek-bar {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(to right, #1db954 0%, rgba(255,255,255,0.22) 0%);
+      outline: none;
+      cursor: pointer;
+    }
+    #seek-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
